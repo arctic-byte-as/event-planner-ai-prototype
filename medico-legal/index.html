@@ -364,7 +364,10 @@ table.cases tbody tr.is-active{ background:var(--counsel-w); }
 /* ---------- examination ---------- */
 .exam{ display:grid; grid-template-columns: 1fr 340px; gap:0; min-height:calc(100vh - 56px); }
 .exam-main{ padding:22px 24px 40px; border-right:1px solid var(--rule); background:var(--paper); min-width:0; }
-.exam-side{ background:var(--rail); padding:20px 20px 40px; }
+.exam-side{
+  background:var(--rail); padding:20px 20px 40px;
+  position:sticky; top:56px; height:calc(100vh - 56px); overflow-y:auto; align-self:start;
+}
 
 .recbar{
   display:flex; align-items:center; gap:14px; padding:14px 16px;
@@ -431,7 +434,10 @@ table.cases tbody tr.is-active{ background:var(--counsel-w); }
 
 /* ---------- report workspace ---------- */
 .work{ display:grid; grid-template-columns: 218px 1fr var(--evi-w); min-height:calc(100vh - 56px); }
-.toc{ border-right:1px solid var(--rule); background:var(--rail); padding:16px 10px 30px; }
+.toc{
+  border-right:1px solid var(--rule); background:var(--rail); padding:16px 10px 30px;
+  position:sticky; top:56px; height:calc(100vh - 56px); overflow-y:auto; align-self:start;
+}
 .toc .eyebrow{ display:block; padding:0 10px 10px; }
 .toc-item{
   display:grid; grid-template-columns: 30px 1fr 14px; gap:6px; align-items:center;
@@ -489,6 +495,27 @@ table.cases tbody tr.is-active{ background:var(--counsel-w); }
   vertical-align:super; font-weight:500;
 }
 .unsourced{ background:var(--oxblood-w); border-bottom:1.5px dotted var(--oxblood); cursor:pointer; border-radius:2px 2px 0 0; }
+.entered{
+  background:var(--verified-w); border-bottom:1.5px solid #9CC7B2;
+  cursor:pointer; padding:0 1px; border-radius:2px 2px 0 0;
+}
+.entered:hover{ background:#D8EADF; }
+.entered sup{ font-family:var(--mono); font-size:9.5px; color:var(--verified); padding-left:2px; vertical-align:super; font-weight:500; }
+.gate{
+  border-left:2px solid var(--counsel); background:var(--counsel-w);
+  padding:12px 14px; border-radius:0 5px 5px 0; margin:0 0 14px; max-width:68ch;
+  font-family:var(--sans); font-size:12.5px; color:var(--counsel); line-height:1.55;
+}
+.gate b{ display:block; margin-bottom:7px; font-weight:600; }
+.gate label{ display:flex; align-items:center; gap:8px; padding:4px 0; cursor:pointer; color:var(--ink-2); }
+.gate input[type=text]{
+  flex:1; min-width:120px; border:1px solid var(--rule); border-radius:4px;
+  padding:4px 7px; font-family:var(--sans); font-size:12.5px; background:#fff; color:var(--ink);
+}
+.scaffold{
+  font-size:12.5px; color:var(--ink-3); line-height:1.55; margin-bottom:10px;
+  max-width:68ch; font-family:var(--sans);
+}
 .unsourced:hover{ background:#F7DBD7; }
 
 .flagline{
@@ -499,7 +526,12 @@ table.cases tbody tr.is-active{ background:var(--counsel-w); }
 }
 .flagline.amber{ border-left-color:var(--ochre); background:var(--cite); color:#6B4712; }
 .flagline b{ font-weight:600; display:block; margin-bottom:2px; }
-.flagline .acts{ display:flex; gap:5px; align-self:center; }
+.flagline .acts{ display:flex; gap:5px; align-self:center; flex-wrap:wrap; max-width:190px; justify-content:flex-end; }
+.flagline .acts .btn{ white-space:normal; text-align:center; }
+.flagline .acts input[type=text]{
+  width:100%; border:1px solid #DEC4C0; border-radius:4px; padding:5px 7px;
+  font-family:var(--sans); font-size:12px; background:#fff; color:var(--ink);
+}
 .flagline .btn.sm{ background:#fff; border-color:#DEC4C0; color:#6E241F; }
 .flagline.amber .btn.sm{ border-color:var(--cite-rule); color:#6B4712; }
 .flagline .btn.sm:hover{ background:#fff; border-color:#8B6B2A; }
@@ -510,10 +542,13 @@ table.cases tbody tr.is-active{ background:var(--counsel-w); }
 }
 
 /* ---------- evidence rail ---------- */
-.evi{ background:var(--rail); border-left:1px solid var(--rule); padding:0 0 40px; }
+.evi{
+  background:var(--rail); border-left:1px solid var(--rule); padding:0 0 40px;
+  position:sticky; top:56px; height:calc(100vh - 56px); overflow-y:auto; align-self:start;
+}
 .evi-head{
   padding:16px 18px 12px; border-bottom:1px solid var(--rule);
-  position:sticky; top:56px; background:var(--rail); z-index:5;
+  position:sticky; top:0; background:var(--rail); z-index:5;
 }
 .evi-head h4{ font-size:13px; margin-bottom:3px; }
 .evi-head p{ font-size:11.5px; color:var(--ink-3); line-height:1.45; }
@@ -667,7 +702,10 @@ pre.code .f{ color:#E3B96B; }
   .rail-section .eyebrow{ display:none; }
   .rail-case{ display:none; }
   .work, .exam{ grid-template-columns:1fr; }
-  .toc, .evi, .exam-side{ border:0; border-top:1px solid var(--rule); }
+  .toc, .evi, .exam-side{
+    border:0; border-top:1px solid var(--rule);
+    position:static; height:auto; overflow:visible;
+  }
   .pitch-hero .wrap{ grid-template-columns:1fr; gap:32px; }
   .topbar{ height:auto; min-height:56px; padding:9px 14px; flex-wrap:wrap; gap:9px; }
   .crumb{ flex:1 1 100%; }
@@ -734,7 +772,7 @@ pre.code .f{ color:#E3B96B; }
       <div class="k">Reporting expert</div>
       <div class="v strong">Mr D. Verhoeven</div>
       <div class="v">FRCS (Tr&amp;Orth) &middot; GMC 4417026</div>
-      <div class="v" style="margin-top:9px;color:#5E6F86;font-size:11px;">Consultant Orthopaedic Surgeon<br />Instructed as single joint expert</div>
+      <div class="v" style="margin-top:9px;color:#5E6F86;font-size:11px;">Consultant Orthopaedic Surgeon<br />Signed in &middot; 3 experts in this practice</div>
     </div>
   </aside>
 
@@ -761,8 +799,8 @@ pre.code .f{ color:#E3B96B; }
         <p class="lede">
           An expert witness spends four hours turning a forty-minute examination into a
           CPR&nbsp;Part&nbsp;35 report. Mandat listens to the examination through an ambient
-          clinical scribe, reads the disclosed bundle, and hands the expert a structured draft
-          in which every sentence is already tied to its source.
+          clinical scribe, reads the disclosed bundle, and hands the expert a structured draft in
+          which every factual sentence resolves to a page, a timecode, or a field the expert filled in.
         </p>
         <div class="pitch-actions">
           <button class="btn" data-go="cases">See a live case</button>
@@ -776,10 +814,10 @@ pre.code .f{ color:#E3B96B; }
         <div class="ledger-row"><span class="lbl">Dictating / typing the draft</span><span class="old">95</span><span class="new">0</span></div>
         <div class="ledger-row"><span class="lbl">Assembly, headings, formatting</span><span class="old">40</span><span class="new">4</span></div>
         <div class="ledger-row"><span class="lbl">Cross-checking account vs records</span><span class="old">35</span><span class="new">8</span></div>
-        <div class="ledger-row"><span class="lbl">Expert review and sign-off</span><span class="old">25</span><span class="new">25</span></div>
+        <div class="ledger-row"><span class="lbl">Expert review and sign-off</span><span class="old">25</span><span class="new" style="color:#E3B96B;">55</span></div>
         <div class="ledger-foot">
-          <span>4h 10m <span style="color:#6E7F97">&rarr;</span> <span class="big">49m</span></span>
-          <span>3 &rarr; 8 reports / clinic day</span>
+          <span>4h 10m <span style="color:#6E7F97">&rarr;</span> <span class="big">1h 19m</span></span>
+          <span style="color:#E3B96B;">One line we make longer, deliberately</span>
         </div>
       </div>
     </div>
@@ -809,9 +847,10 @@ pre.code .f{ color:#E3B96B; }
         <article class="card step-card">
           <span class="n">03</span>
           <h4>An unsourced sentence is a liability</h4>
-          <p>Under PD&nbsp;35 the expert must make clear which facts are within their own
-          knowledge. Every generated sentence in Mandat carries its provenance: transcript
-          timecode, bundle page, or flagged as the expert's own opinion.</p>
+          <p>Under PD&nbsp;35 3.2(4) the expert must make clear which of the facts stated are within
+          their own knowledge. Every generated sentence carries its provenance: a transcript timecode,
+          a bundle page, a field the expert completed, or a flag saying this is opinion and nothing
+          supports it but their judgement.</p>
         </article>
       </div>
     </div>
@@ -848,16 +887,6 @@ pre.code .f{ color:#E3B96B; }
           </div>
           <div class="risk-row">
             <span class="mk">R3</span>
-            <div>
-              <h5>Who is the buyer &mdash; the expert or the agency?</h5>
-              <p>Independent experts buy tools. Medico-legal agencies buy throughput and control
-              the instruction flow. The two demand very different products and price points.</p>
-              <p class="ans"><b>Ask the client:</b> who chose your current dictation service, and who
-              pays for it?</p>
-            </div>
-          </div>
-          <div class="risk-row">
-            <span class="mk">R4</span>
             <div>
               <h5>Does AI-assisted drafting have to be disclosed to the court?</h5>
               <p>An unsettled question that a cautious instructing solicitor will raise in the first
@@ -896,12 +925,12 @@ pre.code .f{ color:#E3B96B; }
         <div class="card stat">
           <div class="k">Awaiting disclosed records</div>
           <div class="v">4</div>
-          <div class="foot">Chased automatically at 7 days</div>
+          <div class="foot">Chaser drafted at 7 days &mdash; your secretary sends it</div>
         </div>
         <div class="card stat">
           <div class="k">Median turnaround</div>
           <div class="v">11<small>days</small></div>
-          <div class="foot">Practice baseline was 24</div>
+          <div class="foot">This practice, pre-Mandat &mdash; self-reported</div>
         </div>
       </div>
 
@@ -919,6 +948,7 @@ pre.code .f{ color:#E3B96B; }
               <th>Claimant</th>
               <th>Instructing party</th>
               <th>Report type</th>
+              <th>Expert</th>
               <th>Draft</th>
               <th>Examined</th>
               <th>Due</th>
@@ -933,6 +963,7 @@ pre.code .f{ color:#E3B96B; }
               </td>
               <td>Halden &amp; Roe LLP<div class="cl-sub mono">HR/25/04417</div></td>
               <td>CPR 35 &mdash; orthopaedic<div class="cl-sub">Cervical &amp; lumbar</div></td>
+              <td><div class="cl-name">D. Verhoeven</div><div class="cl-sub">Tr&amp;Orth</div></td>
               <td><div class="bar"><span style="width:75%"></span></div><div class="cl-sub mono">9 / 12 approved</div></td>
               <td class="mono">26.08.2026</td>
               <td class="due warm">11.09.2026<div class="cl-sub mono" style="color:inherit">13 days</div></td>
@@ -944,10 +975,11 @@ pre.code .f{ color:#E3B96B; }
                 <div class="cl-sub">DOB 02.07.1979 &middot; EL 08.01.2025</div>
               </td>
               <td>Halden &amp; Roe LLP<div class="cl-sub mono">HR/25/03980</div></td>
-              <td>Part 35.6 addendum<div class="cl-sub">7 questions from defendant</div></td>
+              <td>Part 35 questions<div class="cl-sub">Answers form part of the report</div></td>
+              <td><div class="cl-name">D. Verhoeven</div><div class="cl-sub">Tr&amp;Orth</div></td>
               <td><div class="bar"><span style="width:20%"></span></div><div class="cl-sub mono">Not started</div></td>
-              <td class="mono">14.05.2026</td>
-              <td class="due hot">03.09.2026<div class="cl-sub mono" style="color:inherit">5 days</div></td>
+              <td class="mono">14.05.2026<div class="cl-sub mono">served 08.08</div></td>
+              <td class="due hot">03.09.2026<div class="cl-sub mono" style="color:inherit">day 21 of 28</div></td>
               <td><span class="chip red"><span class="dot red"></span> Overdue risk</span></td>
             </tr>
             <tr data-go="exam">
@@ -956,7 +988,8 @@ pre.code .f{ color:#E3B96B; }
                 <div class="cl-sub">f. 19.09.1991 &middot; Nakkeslengskade</div>
               </td>
               <td>Adv. Nordvik for If<div class="cl-sub mono">IF-2026-11842</div></td>
-              <td>Spesialisterklæring<div class="cl-sub">Mandat: Finans Norge</div></td>
+              <td>Spesialisterklæring<div class="cl-sub">Nakkesleng &mdash; Lie-kriteriene</div></td>
+              <td><div class="cl-name">K. Lindqvist</div><div class="cl-sub">Nevrolog</div></td>
               <td><div class="bar"><span style="width:8%"></span></div><div class="cl-sub mono">Awaiting exam</div></td>
               <td class="mono">02.09.2026</td>
               <td class="due">30.09.2026<div class="cl-sub mono" style="color:inherit">32 days</div></td>
@@ -969,6 +1002,7 @@ pre.code .f{ color:#E3B96B; }
               </td>
               <td>Marbury Fenn<div class="cl-sub mono">MF/26/00713</div></td>
               <td>Psychiatric<div class="cl-sub">PTSD / adjustment disorder</div></td>
+              <td><div class="cl-name">P. Anand</div><div class="cl-sub">Psychiatry</div></td>
               <td><div class="bar"><span style="width:8%"></span></div><div class="cl-sub mono">Awaiting exam</div></td>
               <td class="mono">05.09.2026</td>
               <td class="due">24.09.2026<div class="cl-sub mono" style="color:inherit">26 days</div></td>
@@ -980,7 +1014,8 @@ pre.code .f{ color:#E3B96B; }
                 <div class="cl-sub">f. 11.02.1983 &middot; Ryggskade</div>
               </td>
               <td>Tryg Forsikring<div class="cl-sub mono">TRY-26-55031</div></td>
-              <td>Spesialisterklæring<div class="cl-sub">Yrkesskade</div></td>
+              <td>Spesialisterklæring<div class="cl-sub">Yrkesskade &mdash; ftrl. &sect;13-3</div></td>
+              <td><div class="cl-name">M. Haugen</div><div class="cl-sub">Ortoped</div></td>
               <td><div class="bar"><span style="width:35%"></span></div><div class="cl-sub mono">Records review</div></td>
               <td class="mono">&mdash;</td>
               <td class="due">16.10.2026<div class="cl-sub mono" style="color:inherit">48 days</div></td>
@@ -993,6 +1028,7 @@ pre.code .f{ color:#E3B96B; }
               </td>
               <td>Cadence Legal via MedCo<div class="cl-sub mono">MED-8841207</div></td>
               <td>Soft tissue &mdash; fixed fee<div class="cl-sub">Whiplash tariff</div></td>
+              <td><div class="cl-name">D. Verhoeven</div><div class="cl-sub">Tr&amp;Orth</div></td>
               <td><div class="bar done"><span style="width:100%"></span></div><div class="cl-sub mono">Served 21.08</div></td>
               <td class="mono">19.08.2026</td>
               <td class="due" style="color:var(--ink-4)">Served</td>
@@ -1038,10 +1074,13 @@ pre.code .f{ color:#E3B96B; }
           <span class="chip green">Parsed</span>
         </div>
         <div class="filerow">
-          <span class="dot green"></span>
-          <span class="fn">GP records &mdash; Brookvale Surgery (redacted).pdf</span>
+          <span class="dot amber"></span>
+          <span class="fn">GP records &mdash; Brookvale Surgery (redacted).pdf
+            <div class="cl-sub">291 of 318 pages indexed &middot; 27 handwritten pages (1998&ndash;2003)
+            illegible, excluded from the cross-check and listed at Appendix B</div>
+          </span>
           <span class="fm">318 pp</span>
-          <span class="chip green">Indexed</span>
+          <span class="chip amber">Partial</span>
         </div>
         <div class="filerow">
           <span class="dot green"></span>
@@ -1069,10 +1108,12 @@ pre.code .f{ color:#E3B96B; }
           <dt>Claimant</dt><dd>Amara Okonkwo, DOB 14.03.1987 <span class="src">LOI p.1</span></dd>
           <dt>Index accident</dt><dd>22 November 2024, rear-end collision, A40 <span class="src">LOI p.1</span></dd>
           <dt>Instructing party</dt><dd>Halden &amp; Roe LLP, ref HR/25/04417 <span class="src">LOI p.1</span></dd>
-          <dt>Basis of instruction</dt><dd>Single joint expert, claimant solicitor instructing <span class="src">LOI p.2</span></dd>
+          <dt>Basis of instruction</dt><dd>Claimant-appointed under the PI Pre-Action Protocol <span class="src">LOI p.2</span></dd>
+          <dt>Defendant's agent</dt><dd>Ravensworth's insurer, no objection raised to nomination <span class="src">LOI p.2</span></dd>
+          <dt>Conflict check</dt><dd>No prior contact with this claimant in your records &mdash; <b>confirm before examining</b></dd>
           <dt>Proceedings</dt><dd>Not yet issued; limitation 22.11.2027 <span class="src">LOI p.2</span></dd>
           <dt>Report due</dt><dd>11 September 2026 <span class="src">LOI p.4</span></dd>
-          <dt>Fee agreed</dt><dd>£1,250 + VAT, single joint <span class="src">LOI p.4</span></dd>
+          <dt>Fee agreed</dt><dd>£1,250 + VAT <span class="src">LOI p.4</span></dd>
         </dl>
       </div>
 
@@ -1163,12 +1204,22 @@ pre.code .f{ color:#E3B96B; }
         </div>
         <div class="tpl">
           <span class="flag">Norge</span>
-          <h5 style="margin-top:6px;">Spesialisterklæring</h5>
-          <p>Mandat fra Finans Norge. Årsakssammenheng vurdert mot de fire kriteriene, medisinsk
-          invaliditet etter invaliditetstabellen.</p>
+          <h5 style="margin-top:6px;">Spesialisterklæring &mdash; nakkeslengskade</h5>
+          <p>Standardmandat fra Finans Norge og Advokatforeningen. Årsakssammenheng vurdert mot de fire
+          kriteriene, medisinsk invaliditet og ervervsmessig uførhet.</p>
           <div class="meta">
             <span class="chip blue">10 punkter</span>
             <span class="chip amber">Lie-kriteriene</span>
+          </div>
+        </div>
+        <div class="tpl">
+          <span class="flag">Norge</span>
+          <h5 style="margin-top:6px;">Spesialisterklæring &mdash; yrkesskade</h5>
+          <p>Arbeidsulykke etter ftrl. &sect;13-3. Ingen Lie-kriterier &mdash; de gjelder nakkesleng, ikke
+          yrkesskade generelt.</p>
+          <div class="meta">
+            <span class="chip blue">10 punkter</span>
+            <span class="chip green">Ervervsmessig uførhet</span>
           </div>
         </div>
         <div class="tpl">
@@ -1176,14 +1227,20 @@ pre.code .f{ color:#E3B96B; }
           <h5 style="margin-top:6px;">Soft tissue &mdash; fixed fee</h5>
           <p>Whiplash tariff report on the MedCo fixed-cost format, with the mandatory
           accreditation and portal fields.</p>
-          <div class="meta"><span class="chip blue">Fixed £180</span></div>
+          <div class="meta">
+            <span class="chip blue">Fixed £420 &mdash; consultant orthopaedic</span>
+            <span class="chip grey">£180 for a GP report</span>
+          </div>
         </div>
         <div class="tpl">
           <span class="flag">England &amp; Wales</span>
-          <h5 style="margin-top:6px;">Part 35.6 addendum</h5>
-          <p>Answers written questions from the other side against the served report, preserving
-          original paragraph numbering.</p>
-          <div class="meta"><span class="chip blue">Question-led</span></div>
+          <h5 style="margin-top:6px;">Part 35 questions</h5>
+          <p>Answers written questions put once within 28 days of service, for clarification only.
+          The answers form part of the report.</p>
+          <div class="meta">
+            <span class="chip blue">Question-led</span>
+            <span class="chip amber">Objection path if beyond clarification</span>
+          </div>
         </div>
       </div>
 
@@ -1306,7 +1363,14 @@ pre.code .f{ color:#E3B96B; }
 
       <div class="sec-head" style="margin-top:26px;">
         <h3>Structured findings</h3>
-        <span class="note">Spoken measurements captured as data, not prose</span>
+        <span class="note">Heard from your dictation &mdash; confirm before anything is drafted</span>
+      </div>
+      <div class="gate" style="max-width:none;margin-bottom:14px;">
+        <b>Six numbers, one tap each. Nothing is drafted until you confirm them.</b>
+        A misheard &ldquo;fifty&rdquo; for &ldquo;fifteen&rdquo; in a signed report is not a
+        transcription error, it is a negligence event. Mandat will not carry a measurement you have
+        not looked at.
+        <div style="margin-top:9px;"><button class="btn sm" id="confirmMeasures">Confirm all six</button></div>
       </div>
       <div class="measure-grid">
         <div class="measure">
@@ -1385,6 +1449,8 @@ pre.code .f{ color:#E3B96B; }
 
       <div style="margin-top:20px;">
         <span class="eyebrow" style="display:block;margin-bottom:10px;">Flagged during the examination</span>
+        <p style="font-size:11.5px;color:var(--ochre);line-height:1.5;margin-bottom:9px;">
+          Staged for this prototype &mdash; this conflict is authored, not detected.</p>
         <div class="ev contra">
           <div class="ev-h">
             <span class="dot red"></span>
@@ -1419,7 +1485,7 @@ pre.code .f{ color:#E3B96B; }
       <button class="toc-item" data-sec="sec8"><span class="sn">&sect;8</span><span class="lb">Diagnosis</span><span class="dot green"></span></button>
       <button class="toc-item on" data-sec="sec9"><span class="sn">&sect;9</span><span class="lb">Causation</span><span class="dot red"></span></button>
       <button class="toc-item" data-sec="sec10"><span class="sn">&sect;10</span><span class="lb">Treatment</span><span class="dot green"></span></button>
-      <button class="toc-item" data-sec="sec11"><span class="sn">&sect;11</span><span class="lb">Prognosis</span><span class="dot amber"></span></button>
+      <button class="toc-item" data-sec="sec11"><span class="sn">&sect;11</span><span class="lb">Prognosis</span><span class="dot red"></span></button>
       <button class="toc-item"><span class="sn">&sect;12</span><span class="lb">Conclusions</span><span class="dot green"></span></button>
       <div style="padding:14px 10px 0;margin-top:10px;border-top:1px solid var(--rule);">
         <div style="font-size:11.5px;color:var(--ink-3);line-height:1.5;">
@@ -1434,12 +1500,12 @@ pre.code .f{ color:#E3B96B; }
     <div class="canvas">
       <div class="canvas-head">
         <div>
-          <div class="eyebrow">Draft &mdash; not for service</div>
-          <div class="case-name">Okonkwo v Ravensworth Logistics Ltd &mdash; orthopaedic report</div>
+          <div class="eyebrow">Draft &mdash; not for service &middot; proceedings not issued</div>
+          <div class="case-name">In the matter of a claim by Amara Okonkwo &mdash; orthopaedic report</div>
         </div>
         <span class="spacer"></span>
-        <span class="chip amber" id="flagChip"><span class="dot amber"></span> 4 flags open</span>
-        <button class="btn quiet sm" id="approveAllBtn">Approve remaining</button>
+        <span class="chip amber" id="flagChip"><span class="dot amber"></span> 5 flags open</span>
+        <span class="chip grey" title="Sections are approved one at a time, on purpose">One at a time</span>
       </div>
 
       <div class="doc">
@@ -1463,9 +1529,10 @@ pre.code .f{ color:#E3B96B; }
               <b>Question 6 is not answered anywhere in the report</b>
               The instruction asks whether Ms Okonkwo is fit for her pre-accident occupation and
               whether she is disadvantaged on the open labour market. The examination covered driving
-              and domestic tasks but not her employment.
+              and domestic tasks but not her employment. Any query is addressed to the instructing
+              party and copies every other party on the record.
             </div>
-            <div class="acts"><button class="btn sm">Draft a query letter</button></div>
+            <div class="acts"><button class="btn sm">Draft a query</button></div>
           </div>
           <div class="prose">
             <p>Ms Okonkwo is a <span class="src" data-ev="e10">procurement manager<sup>R p.12</sup></span>
@@ -1510,16 +1577,18 @@ pre.code .f{ color:#E3B96B; }
             <div class="acts"><button class="btn quiet sm">Edit</button></div>
           </div>
           <div class="prose">
-            <p>I examined Ms Okonkwo on 26 August 2026 at my consulting rooms. She attended alone and
-            I verified her identity against a photographic driving licence. The examination was
-            carried out by me personally.</p>
+            <p>I examined Ms Okonkwo on 26 August 2026 at my consulting rooms.
+            <span class="entered">She attended alone, and I verified her identity against a
+            photographic driving licence<sup>your entry</sup></span>. The examination was carried out
+            by me personally.</p>
             <p>Cervical spine: <span class="src" data-ev="e4">flexion 40&deg; (normal 50&deg;), extension
             35&deg; (normal 60&deg;), rotation 55&deg; left and 45&deg; right (normal 80&deg;)<sup>T 39:44</sup></span>.
             Spurling's test was negative bilaterally. Upper limb power was 5/5 throughout, with normal
             reflexes and no sensory deficit.</p>
             <p>Lumbar spine: forward flexion to mid-shin, straight leg raise 70&deg; bilaterally and
-            negative. No neurological deficit in the lower limbs. Gait was normal and her observed
-            movement while dressing was consistent with the limitation she described.</p>
+            negative. No neurological deficit in the lower limbs. Gait was normal.
+            <span class="entered">Her observed movement while dressing was consistent with the
+            limitation she described<sup>your entry</sup></span>.</p>
           </div>
           <div class="approved-note"><span class="dot green"></span> Approved 27.08.2026</div>
         </article>
@@ -1532,14 +1601,18 @@ pre.code .f{ color:#E3B96B; }
             <span class="spacer"></span>
             <div class="acts"><button class="btn quiet sm">Edit</button></div>
           </div>
+          <p class="scaffold">Mandat does not generate a diagnosis. It lists the findings a diagnosis
+          can cite &mdash; here, the cervical range of motion at 39:44 and the MRI at p.71 &mdash; and
+          leaves the section empty until you write it. The text below was dictated by you.</p>
           <div class="prose">
             <ol>
               <li>Soft tissue injury of the cervical spine, Quebec Task Force WAD grade&nbsp;II, with
               persisting symptoms at 21 months.</li>
               <li>Soft tissue injury of the lumbar spine superimposed on pre-existing degenerative
               change at L4/5 and L5/S1.</li>
-              <li>Situational travel anxiety, of a degree falling short of a formal psychiatric
-              diagnosis.</li>
+              <li>Ms Okonkwo described anxiety when travelling as a passenger. Assessment of that is
+              outside my expertise as an orthopaedic surgeon, and I recommend a psychiatric opinion
+              (Question&nbsp;7).</li>
             </ol>
           </div>
           <div class="approved-note"><span class="dot green"></span> Approved 27.08.2026</div>
@@ -1551,7 +1624,11 @@ pre.code .f{ color:#E3B96B; }
             <span class="sn">&sect;9</span>
             <h3>Causation</h3>
             <span class="spacer"></span>
-            <div class="acts"><button class="btn quiet sm">Edit</button><button class="btn sm approve">Approve</button></div>
+            <div class="acts">
+              <button class="btn quiet sm" id="discardSec9">Discard &amp; dictate</button>
+              <button class="btn quiet sm">Edit</button>
+              <button class="btn sm approve">Approve</button>
+            </div>
           </div>
 
           <div class="flagline" id="flagContra">
@@ -1559,11 +1636,12 @@ pre.code .f{ color:#E3B96B; }
             <div>
               <b>The claimant's account conflicts with the disclosed records</b>
               At 38:07 Ms Okonkwo said she had never had neck or back trouble. GP records p.412 record
-              a six-week episode of low back pain in June 2021. PD&nbsp;35 3.2(3) requires you to make
-              clear which facts are within your own knowledge.
+              a six-week episode of low back pain in June 2021. PD&nbsp;35 3.2(4) requires you to make
+              clear which of the facts stated are within your own knowledge.
             </div>
             <div class="acts">
               <button class="btn sm" id="insertContra">Insert wording</button>
+              <button class="btn sm" id="dismissContra">Dismiss</button>
             </div>
           </div>
 
@@ -1587,8 +1665,15 @@ pre.code .f{ color:#E3B96B; }
             <p id="contraPara" hidden>Ms Okonkwo told me that she had no previous trouble with her neck
             or lower back. That account is not within my own knowledge. The disclosed GP records record
             an episode of mechanical low back pain in June 2021 treated with physiotherapy. I have
-            proceeded on the basis of the contemporaneous records, and I raised the discrepancy with
-            Ms Okonkwo at the examination.</p>
+            proceeded on the basis of the contemporaneous records.</p>
+
+            <div class="gate" id="raisedGate" hidden>
+              <b>Mandat will not state that you raised this. Only you know whether you did.</b>
+              <label><input type="radio" name="raised" value="yes" /> I raised the discrepancy with
+              Ms Okonkwo at the examination</label>
+              <label><input type="radio" name="raised" value="no" /> I did not raise it &mdash; reason:
+              <input type="text" placeholder="e.g. records reviewed after she left" /></label>
+            </div>
 
             <p>The lumbar spine is a different matter. The MRI of 14 April 2026 shows
             <span class="src" data-ev="e6">established multilevel degenerative change at L4/5 and L5/S1
@@ -1650,9 +1735,30 @@ pre.code .f{ color:#E3B96B; }
             </div>
             <div class="acts"><button class="btn sm">Suggest wording</button></div>
           </div>
+          <div class="flagline">
+            <span class="dot red" style="margin-top:5px;"></span>
+            <div>
+              <b>This prognosis contradicts your causation opinion</b>
+              &sect;9 puts the lumbar acceleration period at 18 months, ending around mid-2026 &mdash;
+              before this examination. This section does not separate cervical from lumbar, so it reads
+              as attributing all continuing symptoms to the accident. State which continuing symptoms
+              are attributable now.
+            </div>
+            <div class="acts"><button class="btn sm" id="fixPrognosis">Separate them</button></div>
+          </div>
           <div class="prose">
-            <p>Ms Okonkwo remains symptomatic 21 months after the accident. Further improvement is
-            likely with the physiotherapy recommended above.</p>
+            <p id="prognosisOld">Ms Okonkwo remains symptomatic 21 months after the accident. Further
+            improvement is likely with the physiotherapy recommended above.</p>
+            <div id="prognosisNew" hidden>
+              <p>Ms Okonkwo remains symptomatic in the cervical spine 21 months after the accident. I
+              expect further improvement over 12 to 18 months with the physiotherapy recommended above,
+              and I put the risk of persisting intermittent cervical symptoms beyond that at around
+              10 per cent.</p>
+              <p>Her lumbar symptoms fall outside the 18-month acceleration period I have given at
+              &sect;9. In my opinion those symptoms would have been present in any event by around
+              mid-2026, and her continuing lumbar complaints are not attributable to the index
+              accident.</p>
+            </div>
           </div>
         </article>
 
@@ -1663,7 +1769,8 @@ pre.code .f{ color:#E3B96B; }
     <aside class="evi">
       <div class="evi-head">
         <h4>Sources &middot; Okonkwo</h4>
-        <p>Every highlighted passage in the draft resolves to one of these. Click a highlight to pin it.</p>
+        <p>Every highlighted passage resolves to one of these &mdash; or, at the top, to nothing but
+        your own judgement. Click a highlight to pin it.</p>
         <div class="evi-tabs">
           <button class="evi-tab on">All 6</button>
           <button class="evi-tab">Transcript</button>
@@ -1673,6 +1780,15 @@ pre.code .f{ color:#E3B96B; }
       </div>
 
       <div class="evi-body">
+        <div class="ev" id="ev-e7">
+          <div class="ev-h"><span class="dot grey"></span><span class="ref">Opinion</span><span class="spacer"></span><span class="chip red">Unsourced</span></div>
+          <q>Acceleration by approximately 18 months.</q>
+          <div class="meta">No transcript or record support &mdash; the expert's own reasoning</div>
+          <div style="font-size:12px;color:var(--ink-2);line-height:1.5;margin-top:8px;">
+            Mandat will not assert a period the expert has not stated. Approving this section records
+            that the 18-month figure is Mr Verhoeven's own opinion.
+          </div>
+        </div>
         <div class="ev" id="ev-e5">
           <div class="ev-h"><span class="dot green"></span><span class="ref">R p.388</span><span class="spacer"></span><span class="chip grey">GP record</span></div>
           <q>26.11.2024 &mdash; Attends re neck pain following RTC 22.11. Stiffness, reduced rotation. Advised analgesia, mobilisation. Refer physio.</q>
@@ -1703,15 +1819,6 @@ pre.code .f{ color:#E3B96B; }
           <div class="meta">Not within the expert's own knowledge</div>
         </div>
 
-        <div class="ev" id="ev-e7">
-          <div class="ev-h"><span class="dot grey"></span><span class="ref">Opinion</span><span class="spacer"></span><span class="chip red">Unsourced</span></div>
-          <q>Acceleration by approximately 18 months.</q>
-          <div class="meta">No transcript or record support &mdash; the expert's own reasoning</div>
-          <div style="font-size:12px;color:var(--ink-2);line-height:1.5;margin-top:8px;">
-            Mandat will not assert a period the expert has not stated. Approving this section records
-            that the 18-month figure is Mr Verhoeven's own opinion.
-          </div>
-        </div>
       </div>
 
       <div class="ask">
@@ -1737,7 +1844,7 @@ pre.code .f{ color:#E3B96B; }
 
       <div class="sec-head">
         <h3>Practice Direction 35 &mdash; paragraph 3.2</h3>
-        <span class="note">Checked against the draft, not against a checklist the expert ticks</span>
+        <span class="note">Checked against the draft. The judgment stays yours.</span>
       </div>
 
       <div class="card" style="overflow:hidden;">
@@ -1758,12 +1865,17 @@ pre.code .f{ color:#E3B96B; }
         </div>
         <div class="check">
           <span class="dot green st"></span>
+          <div><h5>Which facts are within the expert's own knowledge</h5><p>3.2(4). The claimant's account is attributed to her; examination findings are yours; opinion is marked as opinion.</p></div>
+          <span class="where">&sect;4&ndash;&sect;9</span>
+        </div>
+        <div class="check">
+          <span class="dot green st"></span>
           <div><h5>Who carried out any examination</h5><p>Examination carried out personally by Mr Verhoeven; no delegated tests.</p></div>
           <span class="where">&sect;7</span>
         </div>
         <div class="check">
           <span class="dot amber st"></span>
-          <div><h5>Range of opinion, where one exists</h5><p>Drafted for lumbar attribution and awaiting approval. No range required elsewhere.</p></div>
+          <div><h5>Range of opinion, where one exists</h5><p>Drafted for lumbar attribution and awaiting approval. No further range flagged &mdash; whether one exists elsewhere is your judgment.</p></div>
           <span class="where">&sect;9</span>
         </div>
         <div class="check">
@@ -1802,6 +1914,9 @@ pre.code .f{ color:#E3B96B; }
         within my own knowledge and which are not. Those that are within my own knowledge I confirm to
         be true. The opinions I have expressed represent my true and complete professional opinions on
         the matters to which they refer.</p>
+        <p>I understand that proceedings for contempt of court may be brought against anyone who makes,
+        or causes to be made, a false statement in a document verified by a statement of truth without
+        an honest belief in its truth.</p>
         <div class="sigline">
           <div>
             <div class="sig">D. Verhoeven</div>
@@ -1816,25 +1931,37 @@ pre.code .f{ color:#E3B96B; }
 
       <div class="sec-head" style="margin-top:30px;">
         <h3>Appendix D &mdash; statement on the use of AI</h3>
-        <span class="note">Optional, and switched on by default until the courts settle the point</span>
+        <span class="note">Included or omitted per the letter of instruction &mdash; the solicitor's call</span>
       </div>
       <div class="card" style="padding:16px 18px;">
         <div class="prose" style="font-size:14px;max-width:none;">
           <p>This report was prepared with the assistance of software that transcribed the examination
           and produced a structured first draft from that transcript and the disclosed records. Every
-          paragraph was reviewed, and where necessary rewritten, by me. The clinical findings and all
-          opinions expressed are my own. No part of this report states a fact or opinion that I have
-          not personally verified.</p>
+          paragraph was reviewed, and where necessary rewritten, by me. Every factual assertion is
+          supported by a source I have checked, and every opinion expressed is my own.</p>
         </div>
         <div style="display:flex;gap:8px;margin-top:12px;">
-          <span class="chip green">Included in export</span>
-          <span class="chip grey">Editable per instructing party</span>
+          <span class="chip green">Included &mdash; Halden &amp; Roe asked for it</span>
+          <span class="chip grey">Set at intake, from the letter of instruction</span>
         </div>
       </div>
 
       <div class="sec-head" style="margin-top:30px;">
+        <h3>Is the transcript disclosable?</h3>
+        <span class="note">Asked in every first meeting</span>
+      </div>
+      <div class="card" style="padding:16px 18px;font-size:13px;color:var(--ink-2);line-height:1.65;">
+        <p>The transcript is the expert's working material. It is not served with the report. It may
+        become disclosable on an order of the court, or if the expert chooses to rely on it.</p>
+        <p style="margin-top:9px;">Claimants already record these examinations on their phones, and
+        the courts have had to deal with what happens when they do. Where one does, the expert holds
+        the complete, timecoded, consented version rather than a partial recording made without their
+        knowledge.</p>
+      </div>
+
+      <div class="sec-head" style="margin-top:30px;">
         <h3>Audit trail</h3>
-        <span class="note">Disclosable if the report is challenged</span>
+        <span class="note">Yours, if the report is challenged</span>
       </div>
       <div class="card audit" style="overflow-x:auto;">
         <div class="audit-row"><span class="t">26.08 09:14:02</span><span class="a">consent</span><span>Recording consent given by claimant, timecode 00:00:14</span></div>
@@ -1842,8 +1969,10 @@ pre.code .f{ color:#E3B96B; }
         <div class="audit-row"><span class="t">26.08 09:57:03</span><span class="a">draft</span><span>Draft generated from template cpr35-ortho-v4 across 12 sections</span></div>
         <div class="audit-row"><span class="t">26.08 09:57:05</span><span class="a">flag</span><span>Contradiction raised: transcript 38:07 vs records p.412</span></div>
         <div class="audit-row"><span class="t">27.08 18:22:30</span><span class="a">edit</span><span>&sect;6 edited by D. Verhoeven &mdash; 2 sentences rewritten</span></div>
-        <div class="audit-row"><span class="t">27.08 18:24:11</span><span class="a">approve</span><span>&sect;1&ndash;&sect;4, &sect;6&ndash;&sect;8, &sect;10, &sect;12 approved by D. Verhoeven</span></div>
-        <div class="audit-row"><span class="t">29.08 08:41:55</span><span class="a">audio</span><span>Recording scheduled for deletion 25.09.2026 (30-day retention)</span></div>
+        <div class="audit-row"><span class="t">27.08 18:22:30</span><span class="a">approve</span><span>&sect;6 approved &mdash; open 14m 22s, 3 edits, 1 flag resolved</span></div>
+        <div class="audit-row"><span class="t">27.08 18:31:04</span><span class="a">approve</span><span>&sect;7 approved &mdash; open 8m 34s, 1 edit</span></div>
+        <div class="audit-row"><span class="t">27.08 18:47:19</span><span class="a">approve</span><span>&sect;8 approved &mdash; open 16m 15s, dictated in full by D. Verhoeven</span></div>
+        <div class="audit-row"><span class="t">29.08 08:41:55</span><span class="a">hold</span><span>Legal hold applied &mdash; audio and transcript retained until the instructing party confirms the claim is concluded</span></div>
       </div>
 
       <div class="sec-head" style="margin-top:30px;">
@@ -1861,7 +1990,7 @@ pre.code .f{ color:#E3B96B; }
         </button>
         <button class="export">
           <h5>Push to the instructing party</h5>
-          <p>Proclaim, MedCo portal or secure link with a read receipt.</p>
+          <p>Proclaim, the MRO's portal, or a secure link with a read receipt.</p>
         </button>
       </div>
       <p style="font-size:12px;color:var(--ink-3);margin-top:14px;">
@@ -2063,11 +2192,11 @@ pre.code .f{ color:#E3B96B; }
   /* ---------- screens & guided walkthrough ---------- */
   var SCREENS = {
     pitch:      { title: 'Overview',        sub: 'The case for Mandat',                    next: 'cases',      label: 'Start the walkthrough' },
-    cases:      { title: 'Cases',           sub: '14 instructions in flight',              next: 'intake',     label: 'Next: take an instruction' },
+    cases:      { title: 'Cases',           sub: '14 instructions in flight',              next: 'exam',       label: 'Next: the examination' },
     intake:     { title: 'New instruction', sub: 'Okonkwo — Halden & Roe LLP',             next: 'exam',       label: 'Next: the examination' },
     exam:       { title: 'Examination',     sub: 'Recording — 26.08.2026',                 next: 'report',     label: 'Next: the draft' },
     report:     { title: 'Report draft',    sub: 'Okonkwo — CPR 35 orthopaedic',           next: 'compliance', label: 'Next: sign-off' },
-    compliance: { title: 'Compliance',      sub: 'PD 35 checks, declaration and export',   next: 'arch',       label: 'Next: how it is built' },
+    compliance: { title: 'Compliance',      sub: 'PD 35 checks, declaration and export',   next: 'pitch',      label: 'Close: what it does to a clinic day' },
     arch:       { title: 'How it works',    sub: 'Heidi and Tandem, and what we build',    next: 'pitch',      label: 'Back to the overview' }
   };
 
@@ -2123,12 +2252,16 @@ pre.code .f{ color:#E3B96B; }
   }
 
   /* ---------- evidence pinning ---------- */
-  document.querySelectorAll('.src, .unsourced').forEach(function (span) {
+  document.querySelectorAll('.src, .unsourced, .entered').forEach(function (span) {
     span.setAttribute('tabindex', '0');
     span.setAttribute('role', 'button');
     var pin = function () {
       var id = span.getAttribute('data-ev');
-      document.querySelectorAll('.src, .unsourced').forEach(function (s) { s.classList.remove('on'); });
+      if (span.classList.contains('entered')) {
+        say('Your own entry — Mandat did not generate this sentence.');
+        return;
+      }
+      document.querySelectorAll('.src, .unsourced, .entered').forEach(function (s) { s.classList.remove('on'); });
       document.querySelectorAll('.ev').forEach(function (c) { c.classList.remove('on'); });
       span.classList.add('on');
       var card = document.getElementById('ev-' + id);
@@ -2196,7 +2329,76 @@ pre.code .f{ color:#E3B96B; }
     });
   }
   resolveFlag('insertContra', 'flagContra', 'contraPara',
-    'Wording inserted. The claimant’s account is now attributed to her, not adopted.');
+    'Wording inserted. Now tell Mandat whether you raised it — it will not write that for you.');
+  var insertBtn = document.getElementById('insertContra');
+  if (insertBtn) {
+    insertBtn.addEventListener('click', function () {
+      var gate = document.getElementById('raisedGate');
+      if (gate) { gate.hidden = false; }
+    });
+  }
+
+  /* The expert outranks the tool. A flag can be wrong, and dismissing one
+     is a recorded decision rather than a way around the software. */
+  var dismissBtn = document.getElementById('dismissContra');
+  if (dismissBtn) {
+    dismissBtn.addEventListener('click', function () {
+      var flag = document.getElementById('flagContra');
+      if (!flag) { return; }
+      var acts = flag.querySelector('.acts');
+      acts.innerHTML = '';
+      var input = document.createElement('input');
+      input.type = 'text';
+      input.placeholder = 'Why is it not material?';
+      var confirm = document.createElement('button');
+      confirm.className = 'btn sm';
+      confirm.textContent = 'Record';
+      acts.appendChild(input);
+      acts.appendChild(confirm);
+      input.focus();
+      confirm.addEventListener('click', function () {
+        if (!input.value.trim()) { say('A dismissal needs a reason. It goes in the audit trail.'); input.focus(); return; }
+        flag.remove();
+        repaintFlagChip();
+        say('Dismissed and recorded: “' + input.value.trim() + '” — your call, on the record.');
+      });
+    });
+  }
+
+  var discard = document.getElementById('discardSec9');
+  if (discard) {
+    discard.addEventListener('click', function () {
+      say('Section cleared. Dictate it yourself — the evidence and flags stay on the right.');
+    });
+  }
+
+  /* Reasoning across sections, not box-ticking within one */
+  var fixPrognosis = document.getElementById('fixPrognosis');
+  if (fixPrognosis) {
+    fixPrognosis.addEventListener('click', function () {
+      var oldP = document.getElementById('prognosisOld');
+      var newP = document.getElementById('prognosisNew');
+      if (oldP) { oldP.hidden = true; }
+      if (newP) { newP.hidden = false; }
+      var flag = fixPrognosis.closest('.flagline');
+      if (flag) { flag.remove(); }
+      repaintFlagChip();
+      say('Cervical and lumbar separated, consistent with your §9 acceleration opinion. Read it before approving.');
+    });
+  }
+
+  var confirmMeasures = document.getElementById('confirmMeasures');
+  if (confirmMeasures) {
+    confirmMeasures.addEventListener('click', function () {
+      confirmMeasures.textContent = 'Confirmed — six of six';
+      confirmMeasures.disabled = true;
+      document.querySelectorAll('.measure').forEach(function (m) {
+        m.style.borderColor = '#C9E0D4';
+        m.style.background = '#F5FAF7';
+      });
+      say('Measurements confirmed. Drafting can now use them.');
+    });
+  }
   resolveFlag('insertRange', 'flagRange', 'rangePara',
     'Range of opinion drafted. Review it — the reasons must be yours.');
 
@@ -2214,6 +2416,11 @@ pre.code .f{ color:#E3B96B; }
         say('Resolve the contradiction before approving — a red flag blocks sign-off.');
         return;
       }
+      var gate = sec.querySelector('.gate:not([hidden])');
+      if (gate && !gate.querySelector('input[type="radio"]:checked')) {
+        say('Say whether you raised it with the claimant. Mandat will not assume either way.');
+        return;
+      }
       var advisory = sec.querySelector('.flagline.amber');
       var acts = btn.closest('.acts');
       if (acts) { acts.remove(); }
@@ -2229,6 +2436,8 @@ pre.code .f{ color:#E3B96B; }
       approved += 1;
       var counter = document.querySelector('.toc b');
       if (counter) { counter.textContent = approved + ' of 12 approved'; }
+      var railTail = document.querySelector('.nav-item[data-go="report"] .tail');
+      if (railTail) { railTail.textContent = approved + '/12'; }
       var sub = counter && counter.parentElement;
       if (sub) {
         var left = 12 - approved;
@@ -2255,17 +2464,6 @@ pre.code .f{ color:#E3B96B; }
     }
   }
 
-  var approveAll = document.getElementById('approveAllBtn');
-  if (approveAll) {
-    approveAll.addEventListener('click', function () {
-      var red = document.querySelectorAll('.docsec .flagline:not(.amber)').length;
-      if (red > 0) {
-        say('Resolve the contradiction in §9 first — a red flag cannot be bulk-approved.');
-        return;
-      }
-      document.querySelectorAll('.btn.approve').forEach(function (b) { b.click(); });
-    });
-  }
 
   /* ---------- ask the session ---------- */
   var askBtn = document.getElementById('askBtn');
@@ -2317,9 +2515,9 @@ pre.code .f{ color:#E3B96B; }
       recBtn.disabled = true;
       recBtn.textContent = 'Generating…';
       if (recState) { recState.innerHTML = 'Stopped · sending 42m 18s to Heidi'; }
-      say('Session closed. Drafting 12 sections from the transcript and the bundle.');
+      say('Session closed. Drafting 12 sections — typically 3 to 4 minutes.');
       setTimeout(function () {
-        if (recState) { recState.innerHTML = 'Draft ready · 12 sections, 2 flags'; }
+        if (recState) { recState.innerHTML = 'Draft ready · 12 sections, 5 flags'; }
         recBtn.disabled = false;
         recBtn.textContent = 'Open the draft';
         recBtn.classList.remove('rec');

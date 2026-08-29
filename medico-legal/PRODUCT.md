@@ -71,9 +71,12 @@ materially easier business to start.
 already dictated?
 
 **R3 — Expert or agency as buyer?**
-Independent experts buy tools with their own money. Agencies buy throughput and control the
-instruction flow, which makes them both the better customer and the harder sale.
+Independent experts buy tools with their own money. Agencies and medico-legal reporting
+organisations buy throughput and control the instruction flow, which makes them both the
+better customer and the harder sale.
 *Ask the client:* who chose your current dictation service, and who pays for it?
+*Deliberately not on screen.* Showing a prospective client that we have not decided whether
+they are the buyer is not candour, it is drift. Ask it over coffee.
 
 **R4 — Must AI-assisted drafting be disclosed to the court?**
 Unsettled. A cautious solicitor raises it in the first meeting, and having no answer ends
@@ -91,10 +94,24 @@ rather than dressed up as fact. PD 35 3.2(3) requires the expert to make clear w
 are within their own knowledge — the interface enforces the rule rather than reminding the
 expert of it.
 
-**Red flags block, amber flags warn.** A contradiction between the claimant's account and
-the records stops a section being approved. A missing range of opinion is advisory: the
-expert can override, and the override is recorded. Software should not overrule an expert
-on a matter of judgement, but it should refuse to let a known conflict through silently.
+**Red flags block, amber flags warn — and every flag can be dismissed.** A contradiction
+between the claimant's account and the records stops a section being approved. A missing
+range of opinion is advisory. Either can be dismissed outright with a recorded reason,
+because a flag can be wrong and the expert outranks the tool. Software should not overrule
+an expert on a matter of judgement, but it should refuse to let a known conflict through
+silently.
+
+**Mandat never writes a sentence only the expert could know is true.** It will not state
+that the expert raised a discrepancy with the claimant, that identity was checked, or what
+was observed while the claimant dressed. Those are expert-entered fields, marked as such in
+the draft. It does not generate a diagnosis at all: it lists the findings a diagnosis can
+cite and leaves the section empty.
+
+**The audit trail is the expert's defence, not their exposure.** Per-section dwell time and
+edit counts, so the record shows deliberation. There is no bulk-approve button — "you
+approved eight sections of this report in one second, Mr Verhoeven?" is a question nobody
+should have to answer. Recordings are held under legal hold for the life of the claim, never
+auto-deleted while a claim is live.
 
 **The tool never signs.** The declaration and statement of truth are locked template
 wording. Export is blocked until every section is approved by a named person.
@@ -112,25 +129,71 @@ but by the solicitor's numbered questions, and a question with no coverage is a 
 
 ## Deliberately out of scope for the POC
 
-Booking and diary, fee notes and invoicing, MedCo portal mechanics, chambers letterhead
-and house styles, multi-expert cases, joint statements under CPR 35.12, conference with
-counsel, and anything to do with quantum. None of them change the answer to R1.
+Booking and diary, fee notes and aged debt, chambers letterhead and house styles, joint
+statements under CPR 35.12, conference with counsel, and anything to do with quantum. None
+of them change the answer to R1.
+
+Three things are out of scope but should not be forgotten, because a working expert will
+raise all of them:
+
+- **Records arriving after the draft is written.** The common case, not the exception. Needs
+  a re-run of the cross-check and a diff against what was served.
+- **The claimant who does not attend.** Twenty to thirty per cent in volume PI work.
+- **Third parties in the room** — interpreter, spouse, chaperone. The report must record who
+  was present, and three-voice diarisation is the hardest technical claim in the product.
+
+## What three review passes changed
+
+The prototype was reviewed against how medico-legal reporting actually works, against the
+ten-minute demo clock, and against what a sceptical expert would distrust. The material
+changes:
+
+- **The software was writing sentences the expert never said.** The inserted causation
+  wording used to end "…and I raised the discrepancy with Ms Okonkwo at the examination".
+  Nothing in the transcript showed he had. That is a false statement in a document verified
+  by a statement of truth. It is now a decision the expert must make before the section can
+  be approved.
+- **An orthopaedic surgeon was being given a psychiatric diagnosis to sign.** "Situational
+  travel anxiety" is outside his expertise and pre-empted the very question the instruction
+  asked. Replaced with a recommendation for a psychiatric opinion.
+- **Bulk approval, and an audit row showing eight sections approved in one second.** Both
+  gone. The audit trail now records dwell time and edits.
+- **A 30-day auto-delete of the recording** while the claim was live — destruction of
+  potentially disclosable material. Replaced with legal hold.
+- **Legal accuracy.** PD 35 3.2(3) corrected to 3.2(4); the MedCo fixed fee corrected from
+  £180 to £420 for a consultant orthopaedic surgeon; MedCo removed as an export destination;
+  Lie-kriteriene split off the yrkesskade template, since they are the whiplash causation
+  framework and not a general one; "single joint expert instructed by the claimant
+  solicitor" corrected to a claimant appointment under the Pre-Action Protocol; the "v"
+  caption dropped, since proceedings have not been issued.
+- **The ledger now shows review going *up*, 25 minutes to 55.** An expert hearing "we will
+  make you write faster" hears "cut corners on something I sign". Four hours ten to one
+  hour nineteen is still the argument, and it is a more honest one. "3 → 8 reports per
+  clinic day" was deleted outright — that is the profile of a report factory.
+- **The tool can now be told it is wrong**, via a dismissal with a recorded reason, and the
+  measurements it heard must be confirmed before anything is drafted. A misheard "fifty" for
+  "fifteen" in a signed report is a negligence event, not a transcription error.
+- **One bundle file now fails to index properly** — 27 handwritten pages illegible. Showing
+  the failure is what makes the rest credible.
 
 ---
 
 ## Ten-minute demo
 
-| Screen | Beat |
-|---|---|
-| Overview | "Four hours a report. Only twenty-five minutes of it is your judgement." |
-| Examination | "This is the room. Notice the checklist ticking off the solicitor's questions while she is still in front of you — and question 6 that you have not asked yet." |
-| Report draft — §9 | **The moment.** "She told you she had never had back trouble. Page 412 says otherwise. We caught it before you signed." |
-| Report draft — approvals | "Nothing is finished until you approve it. The red flag will not let you past." |
-| Compliance | "PD 35 3.2, checked against the draft rather than a checklist you tick. And an appendix that tells the court exactly how the report was made." |
-| How it works | Only if they ask. |
+The walkthrough button follows this order. Intake and "How it works" are reachable from the
+nav but are off the path — they are where a demo goes to die.
 
-Cut the case list and the intake wizard unless the client is an agency — for a working
-expert they are throat-clearing before the aha.
+| # | Screen | Beat |
+|---|---|---|
+| 1 | Cases (25s) | "One practice, fourteen live instructions, three due this week. Nothing on this screen is AI." |
+| 2 | Examination (90s) | "Forty-two minutes in she says she has never had back trouble. Page 412 of the GP records says June 2021. He finds that out *now*, while she is still in the room." Say out loud that the conflict is staged in this prototype. |
+| 3 | Report draft, §9 (3m) | **The moment.** "Every factual sentence resolves to a page or a timecode." *Click the unsourced span.* "This one resolves to nothing, because it is his opinion — and we will not write it for him." Then insert the wording and show that Mandat still refuses to say he raised it. |
+| 4 | Compliance (2m) | "Export is blocked until he approves every section. The declaration is locked — he signs it, we never do. And this audit trail is his: it is what he takes into cross-examination." |
+| 5 | Overview, ledger only (60s) | "Here is what that does to a clinic day. Note the one line that goes *up*." |
+| 6 | Questions (3m) | R1, R2 and R4 asked out loud. R3 asked as a question about their own procurement. |
+
+The aha has to land by minute three. On the original order it landed at minute seven, by
+which time half the room has decided.
 
 ## Questions to bring back from the client
 
